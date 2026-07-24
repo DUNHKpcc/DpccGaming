@@ -67,6 +67,26 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria allow independent execution. Weak criteria like "make it work" require clarification.
 
+### 6. Global `spark_executor` Delegation Rule
+
+The primary agent may delegate only bounded, low-risk, independently verifiable tasks to the global `spark_executor` subagent, including:
+- code search
+- focused bug reproduction
+- isolated small changes
+- focused test runs
+- log/diff analysis
+- documentation updates
+
+Primary-agent ownership remains with:
+- architecture design
+- security decisions
+- payment behavior
+- cross-system integration decisions
+- broad or ambiguous tasks
+- final review
+
+Any delegation request must be self-contained and include objective, scope, constraints, expected output, and success criteria. It must also name exact file ownership (files/directories allowed to read or modify). Do not delegate broad or ambiguous work.
+
 ## Temporary Test Policy
 
 - Do not add permanent test files to this repository unless the user explicitly asks for committed tests.
