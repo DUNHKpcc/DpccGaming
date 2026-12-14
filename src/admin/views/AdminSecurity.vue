@@ -11,7 +11,7 @@
         <div class="security-heading">
           <i class="fa fa-key" aria-hidden="true"></i>
           <div>
-            <h2>保存恢复码</h2>
+            <h2>保存恢复</h2>
             <p>每条恢复码只能使用一次。离开此页后将无法再次查看。</p>
           </div>
         </div>
