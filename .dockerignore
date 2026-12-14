@@ -1,0 +1,46 @@
+# Git / CI
+.git
+.github
+
+# 依赖与构建产物（镜像内重新构建）
+node_modules
+dist
+
+# 本地数据卷与环境（运行时挂载，不入镜像）
+uploads
+temp
+tmp
+key
+.env
+.env.local
+.env.*.local
+
+# 本机 / 开发工具
+.venv
+.vscode
+.idea
+.obsidian
+.claude
+.superpowers
+.worktrees
+.workbuddy
+.playwright-cli
+.playwright-mcp
+.code-review-graph
+output
+outputs
+py_script
+scripts
+temp-test
+*.log
+.DS_Store
+
+# 不参与运行的传统部署配置
+nginx.conf
+ecosystem.config.js
+new-api-home-rc8.html
+
+# 文档（保留根目录 README 以外的说明文件不入镜像）
+docs
+*.md
+!README.md

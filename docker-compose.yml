@@ -1,0 +1,65 @@
+name: dpccgaming
+
+services:
+  # 后端 API（Express + socket.io）
+  app:
+    build:
+      context: .
+      target: runtime
+    image: ghcr.io/dunhkpcc/dpccgaming_v1.3-app:${TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      UPLOADS_PATH: /app/uploads
+      GAMES_ROOT_PATH: /app/games
+      CODE_ROOT_PATH: /app/uploads/code
+      TEMP_PATH: /app/temp
+      # 前面有 web(nginx) 一层反代
+      TRUST_PROXY_HOPS: 1
+    volumes:
+      - uploads:/app/uploads
+      - games-data:/app/games
+    expose:
+      - "3000"
+    # 数据库在宿主机本机时，取消注释并在 .env 中把 DB_HOST 改为 host.docker.internal
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
+  # 前端（nginx 托管 dist + 反代 API/静态资源）
+  web:
+    build:
+      context: .
+      target: web
+    image: ghcr.io/dunhkpcc/dpccgaming_v1.3-web:${TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      app:
+        condition: service_healthy
+
+  # 可选：容器化 MySQL（默认不启动）
+  # 启动：docker compose --profile mysql up -d
+  mysql:
+    image: mysql:8.0
+    profiles: ["mysql"]
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: dpccgaming
+      MYSQL_USER: dpccgaming
+      # 启用 mysql profile 前必须在 .env 中配置 DB_PASSWORD / MYSQL_ROOT_PASSWORD
+      MYSQL_PASSWORD: ${DB_PASSWORD:-}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3306:3306"
+
+volumes:
+  uploads:
+  games-data:
+  mysql-data:
